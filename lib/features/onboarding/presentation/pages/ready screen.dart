@@ -1,0 +1,170 @@
+import 'package:flutter/material.dart';
+
+import '../widgets/CustomCursorSlider.dart';
+import '../widgets/CustomElevatedButton.dart';
+import 'package:carousel_slider/carousel_slider.dart';//مكتبه خاصه بسلايدر المتحرك للصور
+
+
+class readyCardPage extends StatelessWidget {
+  const readyCardPage({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+
+    final screenWidth = MediaQuery.of(context).size.width;
+
+
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: Stack(
+        children: [
+          // الدائرة الزرقاء الكبيرة بالخلف
+          Positioned(
+            top: 0,
+            left: -38,
+            child: Image.asset(
+
+              'images/bubble04.png', // الصورة السماوية (الأفتح)
+              width: screenWidth * 0.7, // تحكم في الحجم بناءً على عرض الشاشة
+              fit: BoxFit.cover,
+            ),
+          ),
+          // محتوى الكارد
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 48),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Spacer(),
+                  // الكارد الأبيض
+                  Container(
+                    width: 300,
+                    height: 500,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(32),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black12,
+                          blurRadius: 16,
+                          offset: Offset(0, 8),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        // صورة في الأعلى
+                        ClipRRect(
+                          borderRadius: const BorderRadius.only(
+                            topLeft: Radius.circular(32),
+                            topRight: Radius.circular(32),
+                          ),
+                          child:
+
+
+
+                          CustomCursorSlider(
+
+                            height:260,
+
+                            itemsList: [
+
+
+
+                            Image.network(
+                              'https://images.pexels.com/photos/1139743/pexels-photo-1139743.jpeg?auto=compress&w=600',
+                              height: 250,
+                              width: double.infinity,
+
+                              fit: BoxFit.cover,
+                            )
+
+
+                          ],)
+
+
+
+                        ),
+
+
+
+                        const SizedBox(height: 24),
+                        const Text(
+                          'Ready?',
+                          style: TextStyle(
+                            fontSize: 28,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        const Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 24.0),
+                          child: Text(
+                            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non consectetur turpis. Morbi eu eleifend lacus.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 15,
+                              color: Colors.black54,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 15),
+                        CustomElevatedButtonWidget(
+                          height: 40,
+                          width: 160,
+                          Textcolor: Colors.white,
+                          backgroundColor: Color(0xFF2256F2),
+                          ontap: (){
+
+                            Navigator.of(context).pushNamed("HomePage");
+
+
+                          },
+                          text:"Let's Start",)
+
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 32),
+                  // مؤشرات أسفل الكارد
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      _Dot(isActive: false),
+                      _Dot(isActive: false),
+                      _Dot(isActive: true),
+                      _Dot(isActive: false),
+
+                    ],
+                  ),
+                  const Spacer(),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Dot extends StatelessWidget {
+  final bool isActive;
+  const _Dot({required this.isActive});
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 4),
+      //width: isActive ? 16 : 15,
+      width: 15,
+
+      height: 15,
+      decoration: BoxDecoration(
+        color: isActive ? const Color(0xFF2256F2) : const Color(0xFFE0E6F7),
+        borderRadius: BorderRadius.circular(10),
+      ),
+    );
+  }
+}
